@@ -11,7 +11,7 @@ här sätter in webbkartans textdel bredvid en karta i Hajk och ställer in GeoS
 Från Rita Översiktsplan 0.1.31 gör pluginet samma sak själv: välj *Hajk med GeoServer* under *Exportera för
 webbservern* i *Webbkarta*. Verktygen här är till för den som vill bygga sidan på servern ur en fristående export.
 
-**Prova testkartan:** <https://31.70.120.92/hajk/sidor/exempelstad/> – en påhittad översiktsplan för Exempelstads
+**Prova testkartan:** <https://31.70.120.92/hajk/oversiktsplan/> – en påhittad översiktsplan för Exempelstads
 kommun, med Hajk och GeoServer på samma sätt som här.
 
 > **Förhandsversion.** Provad med en påhittad exempelplan, Hajk 4.3 (Node-backend, Docker) och GeoServer 3.0.2 på en
