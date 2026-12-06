@@ -1,0 +1,41 @@
+name: CodeQL
+
+# Statisk kodanalys (GitHubs CodeQL) av JavaScript (hajk.js i hajkmap/) och Python (verktygen i verktyg/). proj4.js är
+# proj4js oförändrad och analyseras inte. Körs vid varje ändring i main, vid pull requests och en gång i veckan.
+# Resultatet visas under Security → Code scanning.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "41 4 * * 2"
+
+permissions: read-all
+
+jobs:
+  analyze:
+    name: Analysera ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+          config: |
+            paths-ignore:
+              - hajkmap/proj4.js
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: "/language:${{ matrix.language }}"

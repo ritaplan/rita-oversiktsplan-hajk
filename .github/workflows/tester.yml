@@ -1,0 +1,25 @@
+name: Tester
+
+# Kör testerna i tests/ (verktygen utan server: sidan och Hajks konfiguration som skapa_sida.py bygger, och stilen utan
+# etiketter). De kräver bara Python, inte QGIS eller Hajk.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: read-all
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Kompilera verktygen
+        run: python3 -m compileall -q verktyg tests
+      - name: Kör testerna
+        run: python3 -m unittest discover tests -v

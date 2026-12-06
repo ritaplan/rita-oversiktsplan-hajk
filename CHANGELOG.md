@@ -1,5 +1,10 @@
 # Ändringar
 
+## Ej utgiven
+
+- Automatiska kontroller på GitHub, som i organisationens övriga repon: testerna (`tests/`), kodanalys med CodeQL
+  (JavaScript och Python, utom proj4.js), OpenSSF Scorecard och Dependabot för GitHub Actions.
+
 ## 0.1.1 – 2026-12-06
 
 - `hajk.js` från Rita Översiktsplan 0.1.33:
