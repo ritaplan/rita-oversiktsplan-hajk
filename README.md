@@ -120,7 +120,9 @@ kommun, med Hajk och GeoServer på samma sätt som här.
 
 ## Kända begränsningar
 
-- Bara SWEREF 99 TM i kartan, och bara OpenStreetMap som bakgrund.
+- `skapa_sida.py` gör bara kartor i SWEREF 99 TM med OpenStreetMap som bakgrund. `hajk.js` klarar också en
+  WMS som bakgrund. Pluginets eget Hajk-paket (*Webbkarta → Hajk* i Rita Översiktsplan 0.1.33) låter dig välja
+  en lokal SWEREF 99-zon och en WMS-bakgrund.
 - `hajk.js` använder delar av Hajk som inte är ett dokumenterat API: kartan i `window.hajkPublicApi.olMap`, Hajks egna
   vektorlager (för att textdelens lager ska ritas med samma OpenLayers som kartan) och knappen *Återställ kartan till
   startläget* (som döljs). En ny Hajk-version kan behöva en ny `hajk.js`.

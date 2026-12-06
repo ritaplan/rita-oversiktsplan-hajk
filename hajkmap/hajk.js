@@ -5,7 +5,7 @@
 // Ett vanligt skript efter textkarta.js (window.Textkarta), som textkartan.
 (() => {
 "use strict";
-const { start, reportFailure } = window.Textkarta;
+const { start, reportFailure, checkChanged } = window.Textkarta;
 
 const BOUNDARY = "plangeometri";
 const WAIT = 30000; // så länge Hajk får på sig att starta (ms)
@@ -67,9 +67,10 @@ function waitFor(test, what, wait = WAIT) {
 
 async function hajkMap() {
   const setup = await (await fetch("hajk.json", { cache: "no-cache" })).json();
+  if (checkChanged) checkChanged(setup.kontroll); // väntar inte: en upplysning om planen ändrats efter exporten
   const frame = document.createElement("iframe");
   frame.id = "hajk";
-  frame.title = "Kartan";
+  frame.title = "Karta över planen (Hajk)";
   frame.src = setup.karta;
   document.getElementById("karta").appendChild(frame);
 
@@ -93,16 +94,28 @@ async function hajkMap() {
   // zIndex 100 och 101 och ska ritas ovanpå GeoServers bild: planens lager läggs direkt över bakgrunden.
   layer.setZIndex(1);
 
-  // Bakgrundskartan alltid nedtonad, som i webbkartan. Hajk ritar OpenStreetMap i samma ruta som planens lager, så den
-  // byts mot ett eget lager med klassen bakgrund (samma OpenLayers som Hajk: konstruktorn tas från Hajks lager).
-  const osm = map.getAllLayers().find((l) => {
-    const urls = l.getSource() && l.getSource().getUrls && l.getSource().getUrls();
+  // Bakgrundskartan alltid nedtonad, som i webbkartan. Hajk ritar bakgrunden (OpenStreetMap eller en WMS, se
+  // hajk.json) i samma ruta som planens lager, så den byts mot ett lager av samma slag med klassen bakgrund (samma
+  // OpenLayers som Hajk: konstruktorn tas från Hajks lager). En WMS kan dröja: den väntas in en stund.
+  const wanted = setup.bakgrund || { typ: "osm" };
+  const isBackground = (l) => {
+    const source = l.getSource();
+    if (!source || l === layer) return false;
+    if (wanted.typ === "wms") {
+      return source.getParams && `${source.getParams().LAYERS}` === wanted.lager;
+    }
+    const urls = source.getUrls && source.getUrls();
     return urls && urls.some((url) => url.includes("openstreetmap"));
-  });
-  if (osm) {
-    const Tile = osm.constructor;
-    map.removeLayer(osm);
-    map.getLayers().insertAt(0, new Tile({ source: osm.getSource(), className: "bakgrund" }));
+  };
+  let background = map.getAllLayers().find(isBackground);
+  if (!background) {
+    background = await waitFor(() => map.getAllLayers().find(isBackground), "bakgrundskartan", 5000)
+      .catch((error) => console.warn(error.message));
+  }
+  if (background) {
+    const Kind = background.constructor;
+    map.removeLayer(background);
+    map.getLayers().insertAt(0, new Kind({ source: background.getSource(), className: "bakgrund" }));
   }
   // Textkartans lager (markeringen och etiketterna) ska vara Hajks egen OpenLayers, samma som kartan: etiketterna tar
   // bort namn som krockar (declutter), och det gör kartan bara för sina egna lager. Hajk lämnar inte ut OpenLayers,

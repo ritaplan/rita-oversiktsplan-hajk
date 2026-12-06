@@ -1,5 +1,15 @@
 # Ändringar
 
+## Ej utgiven
+
+- `hajk.js` från Rita Översiktsplan 0.1.33:
+  - Bakgrunden kan vara en WMS (`bakgrund` i `hajk.json`) och tonas ned som OpenStreetMap.
+  - Sidan säger till om planen i GeoServer har ändrats efter exporten (`kontroll` i `hajk.json`). Det fungerar med
+    `textkarta.js` från 0.1.33.
+  - Hajks iframe har titeln *Karta över planen (Hajk)*.
+- `skapa_sida.py` skriver ännu inte `bakgrund` eller `kontroll`, så sidor som det bygger har OpenStreetMap och ingen
+  kontroll, som förut. Pluginets eget Hajk-paket (*Webbkarta → Hajk* i Rita Översiktsplan 0.1.33) har båda.
+
 ## 0.1.0 – 2026-12-05
 
 Första versionen.
