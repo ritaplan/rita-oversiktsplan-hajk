@@ -1,6 +1,6 @@
 # Ändringar
 
-## Ej utgiven
+## 0.1.1 – 2026-12-06
 
 - `hajk.js` från Rita Översiktsplan 0.1.33:
   - Bakgrunden kan vara en WMS (`bakgrund` i `hajk.json`) och tonas ned som OpenStreetMap.
