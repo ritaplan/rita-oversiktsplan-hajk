@@ -2,6 +2,8 @@
 
 ## Ej utgiven
 
+- `hajk.js` från Rita Översiktsplan (efter 0.1.33): Hajks karta får samma beskrivning för skärmläsare som
+  webbkartans egen karta. Den gick redan att styra med tangentbordet.
 - Automatiska kontroller på GitHub, som i organisationens övriga repon: testerna (`tests/`), kodanalys med CodeQL
   (JavaScript och Python, utom proj4.js), OpenSSF Scorecard och Dependabot för GitHub Actions.
 

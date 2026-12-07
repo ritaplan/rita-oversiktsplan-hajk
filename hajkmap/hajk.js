@@ -77,6 +77,10 @@ async function hajkMap() {
   const map = await waitFor(() => frame.contentWindow.hajkPublicApi && frame.contentWindow.hajkPublicApi.olMap,
     "kartan");
   window.hajkMap = map; // för felsökning
+  // Hajks karta går redan att flytta och zooma med tangentbordet (den har en tabbstopp); den får samma beskrivning
+  // som webbkartans egen karta, så att en skärmläsare säger vad den är och hur den styrs.
+  map.getTargetElement().setAttribute("aria-label",
+    "Karta över planen. Flytta med piltangenterna, zooma med plus och minus.");
   // Textkartan räknar om planens objekt (EPSG:3857) till Hajks projektion med sin egen OpenLayers, som inte känner
   // till SWEREF 99 och de andra svenska projektionerna: de läggs in med proj4 (definitionerna ur Hajks karta).
   const code = map.getView().getProjection().getCode();
