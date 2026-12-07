@@ -1,6 +1,6 @@
 # Ändringar
 
-## Ej utgiven
+## 0.1.2 – 2026-12-07
 
 - `hajk.js` från Rita Översiktsplan (efter 0.1.33): Hajks karta får samma beskrivning för skärmläsare som
   webbkartans egen karta. Den gick redan att styra med tangentbordet.
