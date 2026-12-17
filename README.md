@@ -1,5 +1,9 @@
 # Rita Översiktsplan – Hajk-karta
 
+> **Arkiverat i december 2026.** Det här arkivet uppdateras inte längre. Rita Översiktsplan gör samma sida och
+> samma skript direkt ur QGIS: dialogen *Webbkarta* → *Exportera* → *Hajk med GeoServer*. Se
+> [handboken](https://github.com/ritaplan/rita-oversiktsplan/blob/main/docs/handbok/webbkarta.md#hajk-med-geoserver).
+
 Översiktsplanens text bredvid en [Hajk](https://github.com/hajkmap/Hajk)-karta. Texten styr kartan: när du läser
 ett avsnitt visar kartan temat och markerar det som avsnittet handlar om. Kartbilden kommer från GeoServer, genom Hajk.
 
